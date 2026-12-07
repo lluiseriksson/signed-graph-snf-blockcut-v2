@@ -54,8 +54,8 @@ First, we establish the exact incidence SNF $\SNF(B^\sigma(G)) = (1^{n - c_b - c
 Second, via the symmetric Hadamard block involution $H = \begin{psmallmatrix} I_n & I_n \\ I_n & -I_n \end{psmallmatrix}$ ($H^2 = 2I_{2n}$), we prove $H L(\widetilde{G}^\sigma) H = 2(L(G) \oplus L(G, \sigma))$ and $H(L(G) \oplus L(G, \sigma))H = 2 L(\widetilde{G}^\sigma)$, yielding exact odd-prime isomorphism $\coker_{\mathrm{odd}}(L(\widetilde{G}^\sigma)) \cong \coker_{\mathrm{odd}}(L(G)) \oplus \coker_{\mathrm{odd}}(L(G, \sigma))$, a sharp factor-of-$2$ invariant-factor sandwich $|v_2(s_i(L(\widetilde{G}^\sigma))) - v_2(s_i(L(G) \oplus L(G, \sigma)))| \le 1$ (attained at both $+1$ and $-1$), and the spanning-tree law $2\,\tau(\widetilde{G}^\sigma) = \tau(G)\det L(G, \sigma)$ for connected unbalanced graphs (Theorem~\ref{thm:doublecover}).
 Third, we prove \emph{exact balanced-block congruence splitting}: whenever $(G, \sigma) = (H, \sigma|_H) \cup_v (B, \sigma|_B)$ shares a single cut vertex $v$ and $B$ is balanced, an explicit matrix $P \in \SL_n(\Z)$ yields $P L(G, \sigma) P^T = L(H, \sigma|_H) \oplus L_v(B)$, unifying arbitrary signed forest attachment, the complete $3$-case unicyclic dichotomy, and an \emph{additive block-cut $\F_2$-corank law} giving $\dim \ker_{\F_2}(L(G, \sigma)) = 1 + \#\{\text{even cycles of } G\}$ for every connected signed cactus (Theorem~\ref{thm:blockcut}).
 Fourth, we resolve the arbitrary-$b_-$ frustrated cactus flower problem completely: explicit $U, V \in \GL_n(\Z)$ collapse $L(W \ast F, \sigma)$ to $I_{n - b - 1} \oplus \diag(\{\ell_i^+\}) \oplus M_{\mathrm{arrow}}(\{\ell_j^-\})$, and a complete minor classification yields the closed-form SNF of $M_{\mathrm{arrow}}(\ell_1, \dots, \ell_k)$ for \emph{all} $k \ge 1$ via determinantal divisors $d_r = 2^{\max(0, \min(2, r - c))} G_{r-2}$ ($2 \le r \le k$) and $d_{k+1} = 4 S_k(\ell)$ (Theorem~\ref{thm:flower}).
-Fifth, we generalize flower collapse to arbitrary signed cactus trees $M_{\mathrm{tree}}(T; \{(u_j, \ell_j^-)\})$ with Zaslavsky TU-forest determinant expansion and complete the $3$-regime bicyclic bridge classification---covering the balanced--balanced $(+,+)$, balanced--frustrated $(+,-)$, and frustrated--frustrated $(-,-)$ regimes with arbitrary non-hub forests and a corrected, fully rigorous cofactor and $\F_2$-corank proof (Theorem~\ref{thm:cactustree}).
-All theorems are backed by an AST-audited pure-integer Python verifier ($1{,}243$ assertions, $10{,}917$ AST nodes, $0$ floats, $0$ true divisions, $6/6$ adversarial \texttt{pytest}) and $20$ modular Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero Mathlib).
+Fifth, we generalize flower collapse to \emph{bridge-supported} signed cactus trees $M_{\mathrm{tree}}(T; \{(u_j, \ell_j^-)\})$ (where no cycle block separates two frustrated cycles) with Zaslavsky TU-forest determinant expansion and complete the $3$-regime bicyclic bridge classification---covering the balanced--balanced $(+,+)$, balanced--frustrated $(+,-)$, and frustrated--frustrated $(-,-)$ regimes with arbitrary non-hub forests and a corrected, fully rigorous cofactor and $\F_2$-corank proof (Theorem~\ref{thm:cactustree}).
+All theorems are backed by an AST-audited pure-integer Python verifier ($1{,}253$ assertions, $11{,}368$ AST nodes, $0$ floats, $0$ true divisions, $6/6$ adversarial \texttt{pytest}) and $20$ modular Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero Mathlib).
 \end{abstract}
 
 \section{Introduction}
@@ -69,16 +69,16 @@ At the same time, every signed graph $(G, \sigma)$ determines a canonical $2$-li
 \paragraph{Major Improvements Over Version~1.}
 This second version substantially extends and corrects v1 of \texttt{ARR-2026-413NDN10VG8TTBA4}:
 \begin{enumerate}
-  \item \emph{Resolution of the arbitrary-$b_-$ frustrated cactus flower SNF problem:} v1 reduced mixed-sign flowers to the arrow matrix $M_{\mathrm{arrow}}(\ell_1^-, \dots, \ell_{b_-}^-)$ and computed its determinant, leaving the invariant factors open for $b_- \ge 3$. Theorem~\ref{thm:flower}(b) establishes an exact closed-form formula for every determinantal divisor $d_r(M_{\mathrm{arrow}})$ and every invariant factor $s_r(M_{\mathrm{arrow}})$ for all $k \ge 1$ and arbitrary lengths $\ell_1, \dots, \ell_k \ge 1$.
-  \item \emph{Balanced-block congruence splitting and additive block-cut $\F_2$-corank:} Theorem~\ref{thm:blockcut} replaces v1's ad-hoc pendant peeling with an exact $\SL_n(\Z)$ congruence splitting $P L(H \cup_v B, \sigma) P^T = L(H, \sigma|_H) \oplus L_v(B)$ for arbitrary balanced cut-vertex blocks $B$, immediately yielding arbitrary-vertex forest invariance (resolving v1's abstract-versus-body mismatch) and the universal additive $\F_2$-corank identity $\dim \ker_{\F_2}(L(G, \sigma)) = 1 + \sum_i \dim \ker_{\F_2}(L_{v_i}(B_i))$.
-  \item \emph{Complete $3$-regime bicyclic bridges and general signed cactus trees:} Theorem~\ref{thm:cactustree} generalizes flower collapse to arbitrary bridge-support trees $M_{\mathrm{tree}}$, establishes the missing balanced--balanced $(+,+)$ bridge law $(1^{n-3}, \gcd(a,b), \lcm(a,b), 0)$, and replaces v1's flawed $\F_2$-kernel argument and cofactor-dimension typo in the $(-,-)$ proof with a clean, completely rigorous proof.
+  \item \emph{Resolution of the arbitrary-$b_-$ frustrated cactus flower SNF problem:} v1 reduced mixed-sign flowers to the arrow matrix $M_{\mathrm{arrow}}(\ell_1^-, \dots, \ell_{b_-}^-)$ and computed its determinant, leaving the invariant factors open for $b_- \ge 3$. Theorem~\ref{thm:flower}(2) establishes an exact closed-form formula for every determinantal divisor $d_r(M_{\mathrm{arrow}})$ and every invariant factor $s_r(M_{\mathrm{arrow}})$ for all $k \ge 1$ and arbitrary lengths $\ell_1, \dots, \ell_k \ge 1$.
+  \item \emph{Balanced-block congruence splitting and additive block-cut $\F_2$-corank:} Theorem~\ref{thm:blockcut} replaces v1's ad-hoc pendant peeling with an exact $\SL_n(\Z)$ congruence splitting $P L(H \cup_v B, \sigma) P^T = L(H, \sigma|_H) \oplus \widetilde{L}_v(B)$ for arbitrary balanced cut-vertex blocks $B$, immediately yielding arbitrary-vertex forest invariance (resolving v1's abstract-versus-body mismatch) and the universal additive $\F_2$-corank identity $\dim \ker_{\F_2}(L(G, \sigma)) = 1 + \sum_i \dim \ker_{\F_2}(L_{v_i}(B_i))$.
+  \item \emph{Complete $3$-regime bicyclic bridges and bridge-supported signed cactus trees:} Theorem~\ref{thm:cactustree} generalizes flower collapse to bridge-supported signed cactus trees $M_{\mathrm{tree}}$, establishes the missing balanced--balanced $(+,+)$ bridge law $(1^{n-3}, \gcd(a,b), \lcm(a,b), 0)$, and replaces v1's flawed $\F_2$-kernel argument and cofactor-dimension typo in the $(-,-)$ proof with a clean, completely rigorous proof.
   \item \emph{Double-cover odd-prime splitting and sharp $2$-primary sandwich:} Theorem~\ref{thm:doublecover} gives a short, self-contained matrix proof via $H L(\widetilde{G}^\sigma) H = 2(L(G) \oplus L(G, \sigma))$ of odd-prime cokernel splitting, the sharp invariant-factor bound $|v_2(s_i(L(\widetilde{G}^\sigma))) - v_2(s_i(L(G) \oplus L(G, \sigma)))| \le 1$, and the spanning-tree identity $2\,\tau(\widetilde{G}^\sigma) = \tau(G)\det L(G, \sigma)$.
-  \item \emph{Formalization and verification upgrade:} All v1 definitions (including $\chi_U$ and leaf labels) are fixed; the pure-integer verifier expands to $1{,}243$ assertions ($6/6$ adversarial \texttt{pytest}, $0$ floats, $0$ true divisions), and the standalone Lean~4.36.0 suite expands from $16$ scalar lemmas to $20$ modular matrix, congruence, determinant, and $2$-adic theorems across $4$ modules.
+  \item \emph{Formalization and verification upgrade:} All v1 definitions (including $\chi_U$ and leaf labels) are fixed; the pure-integer verifier expands to $1{,}253$ assertions ($6/6$ adversarial \texttt{pytest}, $0$ floats, $0$ true divisions), and the standalone Lean~4.36.0 suite expands from $16$ scalar lemmas to $20$ modular matrix, congruence, determinant, and $2$-adic theorems across $4$ modules.
 \end{enumerate}
 
 \paragraph{Honest Verification Scope.}
-The analytical proofs of Theorems~\ref{thm:incidence}--\ref{thm:cactustree} hold for all finite simple signed graphs $(G, \sigma)$ ($n \ge 1, m \ge 0$), all unicyclic lengths $k \ge 3$, all mixed-sign flowers ($b \ge 1$, $\ell_i \ge 3$), all signed cactus trees, and all bicyclic bridges ($a, b \ge 3$, $d \ge 0$).
-The self-auditing Python script \texttt{scripts/\allowbreak verify\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py} ($10{,}917$ AST nodes, \texttt{float\_literals=0}, \texttt{float\_calls=0}, \texttt{true\_divs=0}, \texttt{banned\_imports=0}) verifies $1{,}243$ exact integer assertions across finite test families and random non-canonical switchings, complemented by $6/6$ adversarial tests in \texttt{tests/\allowbreak test\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py}.
+The analytical proofs of Theorems~\ref{thm:incidence}--\ref{thm:cactustree} hold for all finite simple signed graphs $(G, \sigma)$ ($n \ge 1, m \ge 0$), all unicyclic lengths $k \ge 3$, all mixed-sign flowers ($b \ge 1$, $\ell_i \ge 3$), all bridge-supported signed cactus trees, and all bicyclic bridges ($a, b \ge 3$, $d \ge 0$).
+The self-auditing Python script \texttt{scripts/\allowbreak verify\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py} ($11{,}368$ AST nodes, \texttt{float\_literals=0}, \texttt{float\_calls=0}, \texttt{true\_divs=0}, \texttt{banned\_imports=0}) verifies $1{,}253$ exact integer assertions across finite test families and random non-canonical switchings, complemented by $6/6$ adversarial tests in \texttt{tests/\allowbreak test\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py}.
 The Mathlib-free Lean~4.36.0 package \texttt{SignedGraphSNF} verifies $20$ core algebraic, $2\times 2$/$3\times 3$/$4\times 4$ matrix congruence and determinant, and $2$-adic divisibility theorems under \texttt{-DwarningAsError=true} with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}; it does not formalize general $n\times n$ Smith normal forms or finite graph theory libraries over $\Z$.
 
 \section{Signed Incidence SNF, \texorpdfstring{$\F_2$}{F2}-Corank Rigidity, and Double-Cover Interleaving}
@@ -157,7 +157,7 @@ Let $(G, \sigma)$ be any finite simple signed graph on $n \ge 1$ vertices with c
   \[
     \coker_{\mathrm{odd}}\!\big(L(\widetilde{G}^\sigma)\big) \;\cong\; \coker_{\mathrm{odd}}\!\big(L(G)\big) \;\oplus\; \coker_{\mathrm{odd}}\!\big(L(G, \sigma)\big),
   \]
-  while at $p = 2$, $s_i(L(\widetilde{G}^\sigma)) = 0 \iff s_i(B) = 0$ and for every nonzero factor,
+  where $\coker_{\mathrm{odd}}(M)$ denotes either $\coker(M) \otimes_{\Z} \Z[\tfrac{1}{2}]$ or the odd-primary torsion subgroup of $\coker(M)$ (both isomorphisms hold because zero-factor multiplicities also coincide). At $p = 2$, $s_i(L(\widetilde{G}^\sigma)) = 0 \iff s_i(B) = 0$ and for every nonzero factor,
   \begin{equation}
   \label{eq:dc_v2}
     \Big|v_2\big(s_i(L(\widetilde{G}^\sigma))\big) - v_2\big(s_i(L(G) \oplus L(G, \sigma))\big)\Big| \;\le\; 1,
@@ -213,7 +213,7 @@ Theorem~\ref{thm:doublecover}(2) complements Reiner and Tseng~\cite{ReinerTseng2
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_signed_graph_snf_v2.pdf}
-\caption{(a) Exact double-cover $2$-adic sandwich on $K_4$ (all signs $-1$, Theorem~\ref{thm:doublecover}): $v_2(s_i(L(\widetilde{G}^\sigma)))$ stays within $\pm 1$ of $v_2(s_i(L(G) \oplus L(G, \sigma)))$, attaining both $-1$ ($i=3,4,5$) and $+1$ ($i=6,7$) while sharing identical odd part~$3$. (b) Complete $3$-regime bicyclic bridge scaling at $(a, b) = (4, 6)$ across bridge length $d \in \{0, \dots, 6\}$ (Theorem~\ref{thm:cactustree}(b)). (c) Signature-invariant $\F_2$-corank rigidity verified across random signatures on $5$ benchmark families (Theorem~\ref{thm:incidence}(3)).}
+\caption{(a) Exact double-cover $2$-adic sandwich on $K_4$ (all signs $-1$, Theorem~\ref{thm:doublecover}): $v_2(s_i(L(\widetilde{G}^\sigma)))$ stays within $\pm 1$ of $v_2(s_i(L(G) \oplus L(G, \sigma)))$, attaining both $-1$ ($i=3,4,5$) and $+1$ ($i=6,7$) while sharing identical odd part~$3$. (b) Complete $3$-regime bicyclic bridge scaling at $(a, b) = (4, 6)$ across bridge length $d \in \{0, \dots, 6\}$ (Theorem~\ref{thm:cactustree}(2)). (c) Signature-invariant $\F_2$-corank rigidity verified across random signatures on $5$ benchmark families (Theorem~\ref{thm:incidence}(3)).}
 \label{fig:overview}
 \end{figure}
 
@@ -226,7 +226,7 @@ When a signed graph $(G, \sigma)$ decomposes as $(H, \sigma|_H) \cup_v (B, \sigm
 \begin{theorem}[Balanced-Block Splitting, $\F_2$-Corank, and Unicyclic Law]
 \label{thm:blockcut}
 \begin{enumerate}
-  \item \emph{Exact balanced-block congruence splitting:} Suppose $(G, \sigma) = (H, \sigma|_H) \cup_v (B, \sigma|_B)$ meets at a single cut vertex $v$, with $(B, \sigma|_B)$ connected and balanced ($|V(B)| = r + 1$, $r \ge 1$). Let $\chi_B : V(B) \to \{+1, -1\}$ be the unique switching on $B$ with $\chi_B(v) = +1$ making $\sigma^{\chi_B}|_B \equiv +1$. Then $P = S_{\mathrm{sign}} E D_B \in \SL_n(\Z)$ ($\det P = +1$), where $D_B$ scales each $w \in V(B)\setminus\{v\}$ by $\chi_B(w)$, $E$ adds $\sum_{w \in V(B)\setminus\{v\}} \mathrm{row}_w$ to $\mathrm{row}_v$, and $S_{\mathrm{sign}}$ negates one row of $V(B)\setminus\{v\}$ iff $\prod_{w \in V(B)\setminus\{v\}} \chi_B(w) = -1$, satisfies
+  \item \emph{Exact balanced-block congruence splitting:} Suppose $(G, \sigma) = (H, \sigma|_H) \cup_v (B, \sigma|_B)$ meets at a single cut vertex $v$, with $(B, \sigma|_B)$ connected and balanced ($|V(B)| = r + 1$, $r \ge 1$). Let $\chi_B : V(B) \to \{+1, -1\}$ be the unique switching on $B$ with $\chi_B(v) = +1$ making $\sigma^{\chi_B}|_B \equiv +1$. Let $S \in \GL_r(\Z)$ be $I_r$ if $\prod_{w \in V(B)\setminus\{v\}} \chi_B(w) = +1$ and $\diag(1, \dots, 1, -1)$ otherwise, and set $S_{\mathrm{sign}} \coloneqq I_{n - r} \oplus S$. Then $P = S_{\mathrm{sign}} E D_B \in \SL_n(\Z)$ ($\det P = +1$), where $D_B$ scales each $w \in V(B)\setminus\{v\}$ by $\chi_B(w)$ and $E$ adds $\sum_{w \in V(B)\setminus\{v\}} \mathrm{row}_w$ to $\mathrm{row}_v$, satisfies
   \begin{equation}
   \label{eq:blocksplit}
     P\, L(H \cup_v B, \sigma)\, P^T \;=\; L(H, \sigma|_H) \;\oplus\; \widetilde{L}_v(B),
@@ -287,8 +287,11 @@ Since $\det(E D_B) = \prod_{w \in V(B)\setminus\{v\}} \chi_B(w) \in \{+1, -1\}$,
 
 (2) A pendant edge $e = uv$ with leaf $v$ of degree~$1$ is a balanced block $B = K_2$ glued at $u$ with $L_u(K_2) = (1) = I_1$. Applying part~(1) leaf-by-leaf peels any rooted forest $F$ attached to arbitrary vertices of $G$, proving~\eqref{eq:forest}. For a single edge $e = uv$, the explicit matrix $P_e$ adding $\sigma(e)\mathrm{row}_v$ to $\mathrm{row}_u$ already has $\det P_e = +1$ and satisfies $P_e L(G+uv, \sigma) P_e^T = L(G, \sigma) \oplus I_1$ since $1 - \sigma(e)^2 = 0$.
 
-(3) For the unsigned Laplacian $L(G)$ ($\sigma \equiv +1$), \emph{every} block in the block-cut tree of $G$ is balanced. Inductively peeling leaf blocks $B_1, \dots, B_q$ via part~(1) until a single vertex remains (contributing the $1\times 1$ zero matrix $L(K_1) = (0)$) gives $L(G) \cong_{\Z} (0) \oplus \bigoplus_{i=1}^q L_{v_i}(B_i)$. Reducing modulo~$2$ and invoking Theorem~\ref{thm:incidence}(3) ($L(G, \sigma) \equiv L(G) \pmod 2$) immediately yields~\eqref{eq:additive_f2}.
-In a connected cactus $G$, every block is either a bridge $K_2$ (with $L_v(K_2) = (1)$, $\dim \ker_{\F_2} = 0$) or a cycle $C_\ell$ (whose reduced Laplacian $L_v(C_\ell) = 2 I_{\ell - 1} - A(P_{\ell - 1})$ has SNF $(1^{\ell - 2}, \ell)$, hence $\dim \ker_{\F_2}(L_v(C_\ell)) = 1$ if $\ell$ is even and $0$ if $\ell$ is odd). Summing over all blocks proves~\eqref{eq:cactus_f2}.
+(3) For the unsigned Laplacian $L(G)$ ($\sigma \equiv +1$), \emph{every} block in the block-cut tree of $G$ is balanced. Inductively peeling leaf blocks $B_1, \dots, B_q$ at their attaching cut vertices $c_1, \dots, c_q$ via part~(1) until a single vertex remains (contributing $L(K_1) = (0)$) gives $L(G) \cong_{\Z} (0) \oplus \bigoplus_{i=1}^q L_{c_i}(B_i)$.
+Moreover, for any connected graph $B$ and any two distinct vertices $c, v \in V(B)$, $L_c(B)$ and $L_v(B)$ are integrally congruent: letting $Q \in \GL_{|V(B)| - 1}(\Z)$ ($|\det Q| = 1$) be the basis-change matrix from $V(B)\setminus\{c\}$ to $V(B)\setminus\{v\}$ that sends $e_v \mapsto -\sum_{x \in V(B)\setminus\{v\}} e_x$ and fixes $e_x$ for all $x \in V(B)\setminus\{c, v\}$, the identity $L(B)\mathbf{1} = \mathbf{0}$ yields $Q^T L_v(B) Q = L_c(B)$.
+Hence $L(G) \cong_{\Z} (0) \oplus \bigoplus_{i=1}^q L_{v_i}(B_i)$ for arbitrary choices of root vertices $v_i \in V(B_i)$.
+Reducing modulo~$2$ and invoking Theorem~\ref{thm:incidence}(3) ($L(G, \sigma) \equiv L(G) \pmod 2$) immediately yields~\eqref{eq:additive_f2}.
+In a connected cactus $G$, every block is either a bridge $K_2$ (with $L_v(K_2) = (1)$, $\dim \ker_{\F_2} = 0$) or a cycle $C_\ell$ (whose reduced Laplacian $L_v(C_\ell) = 2 I_{\ell - 1} - A(\mathrm{Path}_{\ell - 1})$, where $\mathrm{Path}_m$ denotes the $m$-vertex path, has SNF $(1^{\ell - 2}, \ell)$, hence $\dim \ker_{\F_2}(L_v(C_\ell)) = 1$ if $\ell$ is even and $0$ if $\ell$ is odd). Summing over all blocks proves~\eqref{eq:cactus_f2}.
 
 (4) By part~(2), peeling the $n - k$ non-cycle forest vertices yields $L(G, \sigma) \cong_{\Z} L(C_k, \sigma) \oplus I_{n - k}$.
 If $\varepsilon = +1$, switching to all $+1$ gives $L(C_k) \cong_{\Z} (0) \oplus L_v(C_k) \sim_{\Z} I_{k - 2} \oplus (k, 0)$.
@@ -354,6 +357,7 @@ with the convention $M_{\mathrm{arrow}}(\emptyset) = (0) \in \Z^{1 \times 1}$.
     \end{cases}
   \end{equation}
   }
+  In~\eqref{eq:m_arrow_snf_explicit}, any range with upper index strictly smaller than lower index (e.g., $g_1, \dots, g_{c - 2}$ when $c = 2$, or $g_{c + 1}, \dots, g_{k - 2}$ when $c = k - 2$) is empty and omitted.
   In particular, the full SNF of $L(W \ast F, \sigma)$ is obtained in $O(b^2)$ arithmetic operations by merging $\diag(\{\ell_i^+\})$ with~\eqref{eq:m_arrow_snf_explicit} via pairwise $\gcd/\lcm$ bubbling and prepending $1^{n - b - 1}$.
 \end{enumerate}
 \end{theorem}
@@ -364,7 +368,7 @@ Each balanced petal $C_{\ell_i}^+$ ($i \in \mathcal{B}_+$) is a balanced block m
 (If $\mathcal{B}_- = \emptyset$, hub~$0$ remains isolated as $0_1 = M_{\mathrm{arrow}}(\emptyset)$.)
 
 For the remaining frustrated petals $j \in \mathcal{B}_-$, switch signs on each petal~$j$ (holding hub~$0$ fixed) so that edges $(0, v_{j,1}), (v_{j,1}, v_{j,2}), \dots, (v_{j, m_j - 1}, v_{j, m_j})$ ($m_j = \ell_j - 1 \ge 2$) carry sign $+1$ and only the closing edge $(v_{j, m_j}, 0)$ carries sign $-1$.
-Then the non-hub petal subblock is $2 I_{m_j} - A(P_{m_j})$, coupled to hub~$0$ by $-e_1 + e_{m_j}$, and each petal contributes $+2$ to $(0, 0)$.
+Then the non-hub petal subblock is $2 I_{m_j} - A(\mathrm{Path}_{m_j})$, coupled to hub~$0$ by $-e_1 + e_{m_j}$, and each petal contributes $+2$ to $(0, 0)$.
 Perform $m_j - 1$ interleaved unimodular elimination steps $r = 1, \dots, m_j - 1$: directly before step~$r$, row~$v_{j, r}$ holds $(-r, r+1)$ in columns $(0, v_{j,1})$, $0$ in columns $v_{j, 2..r}$, and $-1$ in column~$v_{j, r+1}$, while for $r < m_j - 1$, row~$v_{j, r+1}$ holds $(r - 1, -r)$ in columns $(0, v_{j,1})$ and $+2$ in column~$v_{j, r+1}$ (starting at $(0, -1)$ for $r = 1$).
 Adding $(-r)\mathrm{col}_{v_{j, r+1}}$ to $\mathrm{col}_0$ and $(r + 1)\mathrm{col}_{v_{j, r+1}}$ to $\mathrm{col}_{v_{j, 1}}$ turns row~$v_{j, r}$ into $-e_{v_{j, r+1}}^T$ and updates row~$v_{j, r+1}$ in $(0, v_{j, 1})$ to $((r-1)-2r,\; -r + 2(r+1)) = (-(r+1), r+2)$.
 Next, adding multiples of row~$v_{j, r}$ clears column~$v_{j, r+1}$ from hub~$0$ and remaining rows, and negating row~$v_{j, r}$ turns $-e_{v_{j, r+1}}^T$ into $+e_{v_{j, r+1}}^T$, isolating $I_{m_j - 1} = I_{\ell_j - 2}$ regardless of parity.
@@ -398,14 +402,14 @@ This establishes~\eqref{eq:m_arrow_dr}, and taking consecutive ratios $s_r = d_r
 \end{proof}
 
 \begin{remark}
-Notice how cleanly Theorem~\ref{thm:flower}(b) reconciles with the additive $\F_2$-corank law~\eqref{eq:cactus_f2} on an all-frustrated flower $W(C_{\ell_1}^-, \dots, C_{\ell_k}^-)$ ($k - c$ even petals): from~\eqref{eq:m_arrow_snf_explicit}, $s_1, \dots, s_c$ are odd when $c \ge 1$ (since $g_1, \dots, g_{c-2}$ are odd), while every factor from index $c + 1$ to $k + 1$ is even (and for $c = 0$, all $k + 1$ factors are even), giving exactly $(k + 1) - c = 1 + (k - c)$ even invariant factors in every regime!
+Notice how cleanly Theorem~\ref{thm:flower}(2) reconciles with the additive $\F_2$-corank law~\eqref{eq:cactus_f2} on an all-frustrated flower $W(C_{\ell_1}^-, \dots, C_{\ell_k}^-)$ ($k - c$ even petals): from~\eqref{eq:m_arrow_snf_explicit}, $s_1, \dots, s_c$ are odd when $c \ge 1$ (since $g_1, \dots, g_{c-2}$ are odd), while every factor from index $c + 1$ to $k + 1$ is even (and for $c = 0$, all $k + 1$ factors are even), giving exactly $(k + 1) - c = 1 + (k - c)$ even invariant factors in every regime.
 \end{remark}
 
-\section{General Signed Cactus Trees \texorpdfstring{$M_{\mathrm{tree}}$}{M\_tree} and Complete \texorpdfstring{$3$}{3}-Regime Bicyclic Bridges}
+\section{Bridge-Supported Signed Cactus Trees \texorpdfstring{$M_{\mathrm{tree}}$}{M\_tree} and Complete \texorpdfstring{$3$}{3}-Regime Bicyclic Bridges}
 \label{sec:cactustree}
 
-We now remove the single-hub restriction of Section~\ref{sec:flower} and consider an arbitrary connected signed cactus $(G, \sigma)$: its block-cut graph is a tree whose $2$-connected blocks are cycles.
-Peeling all attached rooted forests $F$ ($t$ vertices) and all balanced cycles $C_{\ell_i}^+$ ($i \in \mathcal{B}_+$) by Theorem~\ref{thm:blockcut}(1)--(2), and pruning any remaining pendant bridge trees carrying no frustrated cycles, leaves a unique minimal bridge-support tree $T$ (of order $m_T = |V(T)| \ge 1$) together with $b_- \ge 1$ frustrated cycles $C_{\ell_1}^-, \dots, C_{\ell_{b_-}}^-$ anchored at vertices $u_1, \dots, u_{b_-} \in V(T)$ (allowing multiple frustrated cycles at the same vertex of $T$).
+We now generalize the single-hub flower of Section~\ref{sec:flower} to a \emph{bridge-supported signed cactus}: a connected signed cactus $(G, \sigma)$ with $b_- \ge 1$ frustrated cycles in which no cycle block separates two frustrated cycles in the block-cut tree (equivalently, every cycle block of $G$ is a leaf block of the minimal block-cut subtree spanning the frustrated cycles, or lies outside that subtree).
+In any bridge-supported signed cactus, every balanced cycle $C_{\ell_i}^+$ ($i \in \mathcal{B}_+$) and every rooted forest $F$ meets the remaining frustrated-cycle core at a single cut vertex, so peeling all forests $F$, all balanced cycles $C_{\ell_i}^+$, and any pendant bridge trees carrying no frustrated cycles via Theorem~\ref{thm:blockcut}(1)--(2) leaves a unique minimal bridge-support tree $T$ (of order $m_T = |V(T)| \ge 1$) together with $b_- \ge 1$ frustrated cycles $C_{\ell_1}^-, \dots, C_{\ell_{b_-}}^-$ anchored at vertices $u_1, \dots, u_{b_-} \in V(T)$ (allowing multiple frustrated cycles at the same vertex of $T$).
 Define the $(m_T + b_-) \times (m_T + b_-)$ \emph{signed cactus tree core}
 \begin{equation}
 \label{eq:mtree_def}
@@ -418,12 +422,12 @@ Define the $(m_T + b_-) \times (m_T + b_-)$ \emph{signed cactus tree core}
 where $E \in \{0, 1\}^{m_T \times b_-}$ has column~$j$ equal to the standard basis vector $e_{u_j}$.
 When $T = K_1$ ($m_T = 1$, $L(T) = (0)$), $M_{\mathrm{tree}}$ specializes to $M_{\mathrm{arrow}}(\ell_1^-, \dots, \ell_{b_-}^-)$.
 
-For $a, b \ge 3$ and $d \ge 0$, write $C_a^{\varepsilon_1} \text{--} P_d \text{--} C_b^{\varepsilon_2} \ast F$ for two cycles with anchor hubs $u_0 \in C_a$ and $u_d \in C_b$ joined by a path $P_d$ of $d$ edges ($u_0 = u_d$ if $d = 0$), plus a signed rooted forest $F$ ($t \ge 0$ vertices) attached to arbitrary vertices.
+Throughout this section, $P_d$ denotes the bridge path of $d \ge 0$ edges ($d + 1$ vertices, with $u_0 = u_d$ when $d = 0$). For $a, b \ge 3$ and $d \ge 0$, write $C_a^{\varepsilon_1} \text{--} P_d \text{--} C_b^{\varepsilon_2} \ast F$ for two cycles with anchor hubs $u_0 \in C_a$ and $u_d \in C_b$ joined by $P_d$, plus a signed rooted forest $F$ ($t \ge 0$ vertices) attached to arbitrary vertices.
 
-\begin{theorem}[Signed Cactus Tree Collapse and $3$-Regime Bicyclic Bridges]
+\begin{theorem}[Bridge-Supported Cactus Trees and $3$-Regime Bicyclic Bridges]
 \label{thm:cactustree}
 \begin{enumerate}
-  \item \emph{General signed cactus tree reduction and TU-forest determinant:} For every connected signed cactus $(G, \sigma)$ of order $n$ with $b_- \ge 1$ frustrated cycles, $b_+ \ge 0$ balanced cycles, and minimal bridge-support tree $T$ of order $m_T$,
+  \item \emph{Bridge-supported cactus tree reduction and TU-forest determinant:} For every bridge-supported signed cactus $(G, \sigma)$ of order $n$ with $b_- \ge 1$ frustrated cycles, $b_+ \ge 0$ balanced cycles, and minimal bridge-support tree $T$ of order $m_T$,
   \begin{equation}
   \label{eq:mtree_collapse}
     L(G, \sigma) \;\sim_{\Z}\; I_{n - m_T - b_+ - b_-} \;\oplus\; \diag(\{\ell_i^+\}_{i \in \mathcal{B}_+}) \;\oplus\; M_{\mathrm{tree}}\big(T;\; \{(u_j, \ell_j^-)\}\big),
@@ -434,7 +438,7 @@ For $a, b \ge 3$ and $d \ge 0$, write $C_a^{\varepsilon_1} \text{--} P_d \text{-
     \big|\det M_{\mathrm{tree}}\big| \;=\; \sum_{C \subseteq E(T)} 4^{|\comp(T \setminus C)|}
       \prod_{K \in \comp(T \setminus C)} \left( \sum_{j:\, u_j \in K} \prod_{i \neq j:\, u_i \in K} \ell_i^- \right),
   \end{equation}
-  where an empty sum (a component $K$ containing no frustrated cycle anchor) evaluates to $0$.
+  with the standard conventions that an empty sum (a component $K$ containing no frustrated anchor) evaluates to $0$ and an empty product (a component $K$ containing a single frustrated anchor) evaluates to $1$.
   \item \emph{Complete $3$-regime bicyclic bridge classification ($C_a^{\varepsilon_1} \text{--} P_d \text{--} C_b^{\varepsilon_2} \ast F$, $a, b \ge 3$, $d \ge 0$):}
   \begin{enumerate}
     \item[(i)] \emph{Balanced--balanced $(+,+)$:} Independent of bridge length $d \ge 0$,
@@ -524,8 +528,8 @@ If any component $K$ has no frustrated cycle anchor, no TU-forest exists for tha
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[Multi-Cycle Cactus Tree Examples]
-For three frustrated cycles $C_{\ell_1}^-, C_{\ell_2}^-, C_{\ell_3}^-$ on a path $u_0 \text{--} P_{d_1} \text{--} u_1 \text{--} P_{d_2} \text{--} u_2$, Eq.~\eqref{eq:tu_det} yields
+\begin{remark}[Multi-Cycle Examples and Necessity of the Bridge-Supported Hypothesis]
+For three frustrated cycles $C_{\ell_1}^-, C_{\ell_2}^-, C_{\ell_3}^-$ on a bridge path $u_0 \text{--} P_{d_1} \text{--} u_1 \text{--} P_{d_2} \text{--} u_2$, Eq.~\eqref{eq:tu_det} yields
 \[
   |\det M_{\mathrm{tree}}| \;=\; 4(\ell_1 \ell_2 + \ell_1 \ell_3 + \ell_2 \ell_3) + 16 d_1(\ell_2 + \ell_3) + 16 d_2(\ell_1 + \ell_2) + 64 d_1 d_2.
 \]
@@ -533,12 +537,13 @@ For three frustrated cycles at the three leaves of a star $K_{1, 3}$, cuts of $0
 \[
   |\det M_{\mathrm{tree}}(K_{1,3})| \;=\; 4(\ell_1 \ell_2 + \ell_1 \ell_3 + \ell_2 \ell_3) + 32(\ell_1 + \ell_2 + \ell_3) + 192.
 \]
+By contrast, the bridge-supported hypothesis in Theorem~\ref{thm:cactustree}(1) is strictly necessary: when an internal cycle block separates two frustrated cycles at distinct cut vertices, it cannot be peeled as a leaf block. For example (verified in Suite~5), $G_1 = C_3^- \cup_0 C_5^+ \cup_2 C_5^-$ ($n = 11$, with $C_3^-$ and $C_5^-$ attached at vertices $0, 2$ of the balanced separator $C_5^+$) has $\SNF(L(G_1, \sigma)) = (1^{10}, 256)$ ($5 \nmid 256$, refuting~\eqref{eq:mtree_collapse}), and $G_2 = C_3^- \cup_0 C_4^- \cup_2 C_5^-$ ($n = 10$, frustrated separator $C_4^-$) has $\SNF(L(G_2, \sigma)) = (1^8, 2, 126)$ ($\det = 252$, outside $M_{\mathrm{tree}}$). Both graphs still satisfy the universal additive $\F_2$-corank law~\eqref{eq:cactus_f2} ($1$ and $2$ even factors, respectively).
 \end{remark}
 
 \section{Exact Computational Certificates and Lean~4.36.0 Formalization}
 \label{sec:verify}
 
-All computational verification is executed by the pure-integer verifier \texttt{scripts/\allowbreak verify\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py}, which audits its own AST before executing five theorem suites ($1{,}243$ exact integer assertions; $10{,}917$ AST nodes; \texttt{float\_literals=0}, \texttt{float\_calls=0}, \texttt{true\_divs=0}, \texttt{banned\_imports=0}) and writes \texttt{data/\allowbreak verification\_\allowbreak report.json}.
+All computational verification is executed by the pure-integer verifier \texttt{scripts/\allowbreak verify\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py}, which audits its own AST before executing five theorem suites ($1{,}253$ exact integer assertions; $11{,}368$ AST nodes; \texttt{float\_literals=0}, \texttt{float\_calls=0}, \texttt{true\_divs=0}, \texttt{banned\_imports=0}) and writes \texttt{data/\allowbreak verification\_\allowbreak report.json}.
 An adversarial \texttt{pytest} suite (\texttt{tests/\allowbreak test\_\allowbreak signed\_\allowbreak graph\_\allowbreak snf\_\allowbreak v2.py}, $6/6$ passing) further stress-tests high prime-power multiplicities up to $k = 7$ in $M_{\mathrm{arrow}}$, multi-block non-cactus balanced-block peeling chains, large bridge lengths ($d = 7$) across all three sign regimes, and disconnected double covers.
 Table~\ref{tab:showcases} compiles representative exact SNFs from \texttt{data/\allowbreak verification\_\allowbreak report.json}.
 
@@ -592,7 +597,7 @@ Lean Module & Count & Formalized Content \\
 
 Two natural structural problems remain open beyond the results proved here:
 \begin{enumerate}
-  \item \emph{Closed-form SNF of general multi-cycle cactus trees $M_{\mathrm{tree}}(T; \{(u_j, \ell_j^-)\})$:} Theorem~\ref{thm:flower}(b) gives the complete closed-form SNF when $|V(T)| = 1$ (flowers), and Theorem~\ref{thm:cactustree}(b) gives the complete closed-form SNF when $b_- = 2$ (arbitrary paths $T = P_d$). For $b_- \ge 3$ on non-trivial trees $T$, Theorem~\ref{thm:cactustree}(1) yields the exact reduced core $M_{\mathrm{tree}}$ and exact TU-forest determinant~\eqref{eq:tu_det}, while the intermediate determinantal divisors $d_r(M_{\mathrm{tree}})$ depend intricately on the tree distances between cycle anchors (e.g., $(1, 1, 2, 2, 4, 32)$ vs.\ $(1^5, 2^3, 216)$ in Table~\ref{tab:showcases}).
+  \item \emph{Closed-form SNF of multi-cycle cactus trees $M_{\mathrm{tree}}(T; \{(u_j, \ell_j^-)\})$ and internal-cycle separators:} Theorem~\ref{thm:flower}(2) gives the complete closed-form SNF when $|V(T)| = 1$ (flowers), and Theorem~\ref{thm:cactustree}(2) gives the complete closed-form SNF when $b_- = 2$ (arbitrary paths $T = P_d$). For $b_- \ge 3$ on non-trivial trees $T$, Theorem~\ref{thm:cactustree}(1) yields the exact reduced core $M_{\mathrm{tree}}$ and exact TU-forest determinant~\eqref{eq:tu_det}, while the intermediate determinantal divisors $d_r(M_{\mathrm{tree}})$ depend intricately on tree distances (e.g., $(1, 1, 2, 2, 4, 32)$ vs.\ $(1^5, 2^3, 216)$ in Table~\ref{tab:showcases}), and cacti with internal cycle separators between frustrated cycles require a two-terminal cycle reduction beyond $M_{\mathrm{tree}}$.
   \item \emph{Exact characterization of the $2$-adic shift $\delta_i = v_2(s_i(L(\widetilde{G}^\sigma))) - v_2(s_i(L(G) \oplus L(G, \sigma))) \in \{-1, 0, +1\}$:} Theorem~\ref{thm:doublecover}(2) establishes the sharp universal bound $|\delta_i| \le 1$, and characterizing the exact pattern of signs $\delta_i$ in terms of the $\F_2$ cycle space and signature cohomology of $(G, \sigma)$ would refine Reiner--Tseng's $2$-primary critical-group extension theory~\cite{ReinerTseng2014}.
 \end{enumerate}
 

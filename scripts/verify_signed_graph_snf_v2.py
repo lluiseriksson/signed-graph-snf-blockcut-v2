@@ -810,6 +810,30 @@ def run_all_suites() -> Dict[str, object]:
             assert PLPT == block_diag(L_H, Lv_B)
             suite3_checks += 2
 
+    # 3(b) Exact root-vertex change-of-basis congruence Q^T L_v(B) Q = L_c(B) (|det Q| = 1)
+    for b_name, nB, b_edges in b_templates:
+        if nB < 3:
+            continue
+        L_B = signed_laplacian(nB, b_edges)
+        Lv = [row[1:] for row in L_B[1:]]  # delete vertex 0
+        # Compare against deleting vertex c = nB - 1
+        c_idx = nB - 1
+        keep_c = [i for i in range(nB) if i != c_idx]
+        Lc = [[L_B[i][j] for j in keep_c] for i in keep_c]
+        # Basis change Q mapping keep_c (indexed 0..nB-2: vertices 0, 1, ..., nB-2)
+        # to V\0 (vertices 1, ..., nB-1):
+        # e_0 -> -(e_1 + ... + e_{nB-1}), and e_x -> e_x for x = 1..nB-2
+        r_dim = nB - 1
+        Q = mat_zeros(r_dim, r_dim)
+        for row_i in range(r_dim):
+            Q[row_i][0] = -1  # image of vertex 0 in V\{0} basis
+        for col_j in range(1, r_dim):
+            # vertex col_j maps to index col_j - 1 in V\{0}
+            Q[col_j - 1][col_j] = 1
+        assert abs(det_bareiss(Q)) == 1
+        assert mat_mul(mat_mul(mat_transpose(Q), Lv), Q) == Lc
+        suite3_checks += 2
+
     # 3(c) Additive block-cut F_2-corank across 50 random general signed cacti
     for _ in range(50):
         n_c = 1
@@ -1059,7 +1083,7 @@ def run_all_suites() -> Dict[str, object]:
         })
     showcases.append({
         "instance": "Path-tree (C4-, C6-, C8-; d=2,3) + C3+ * F2",
-        "theorem": "Thm 5.1(a)",
+        "theorem": "Thm 5.1(1)",
         "snf": tree_results[3]["snf_mtree"],
     })
 
@@ -1086,6 +1110,27 @@ def run_all_suites() -> Dict[str, object]:
         det_star_tu = 4 * (l1 * l2 + l1 * l3 + l2 * l3) + 32 * (l1 + l2 + l3) + 192
         assert det_s == det_star_tu
         suite5_checks += 1
+
+    # 5(d) Non-bridge-supported internal-cycle separator examples (Remark 5.2):
+    # G1 = C3^- U_0 C5^+ U_2 C5^- (n=11): det L = 256, SNF = (1^10, 256), F2-corank = 1 (0 even cycles)
+    # G2 = C3^- U_0 C4^- U_2 C5^- (n=10): det L = 252, SNF = (1^8, 2, 126), F2-corank = 2 (1 even cycle)
+    g1_edges = [
+        (0, 1, 1), (1, 2, 1), (2, 3, 1), (3, 4, 1), (4, 0, 1),          # C5^+ on 0..4
+        (0, 5, 1), (5, 6, 1), (6, 0, -1),                                # C3^- at vertex 0
+        (2, 7, 1), (7, 8, 1), (8, 9, 1), (9, 10, 1), (10, 2, -1),        # C5^- at vertex 2
+    ]
+    s_g1 = snf_exact(signed_laplacian(11, g1_edges))
+    assert s_g1 == [1] * 10 + [256]
+    assert sum(1 for x in s_g1 if (x & 1) == 0) == 1  # Thm 3.1(3): 1 + 0 even cycles
+    g2_edges = [
+        (0, 1, 1), (1, 2, 1), (2, 3, 1), (3, 0, -1),                     # C4^- on 0..3
+        (0, 4, 1), (4, 5, 1), (5, 0, -1),                                # C3^- at vertex 0
+        (2, 6, 1), (6, 7, 1), (7, 8, 1), (8, 9, 1), (9, 2, -1),          # C5^- at vertex 2
+    ]
+    s_g2 = snf_exact(signed_laplacian(10, g2_edges))
+    assert s_g2 == [1] * 8 + [2, 126]
+    assert sum(1 for x in s_g2 if (x & 1) == 0) == 2  # Thm 3.1(3): 1 + 1 even cycle
+    suite5_checks += 4
 
     checks += suite5_checks
 

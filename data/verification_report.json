@@ -1,11 +1,11 @@
 {
-  "total_assertions": 1243,
+  "total_assertions": 1253,
   "suite_breakdown": {
     "suite1_incidence_f2_switching": 378,
     "suite2_double_cover_splitting": 222,
-    "suite3_balanced_block_unicyclic": 114,
+    "suite3_balanced_block_unicyclic": 120,
     "suite4_flower_m_arrow_closed_snf": 274,
-    "suite5_bridges_and_cactus_trees": 255
+    "suite5_bridges_and_cactus_trees": 259
   },
   "double_cover_v2_bounds": {
     "max_v2_dc_minus_sum": 1,
@@ -851,7 +851,7 @@
     },
     {
       "instance": "Path-tree (C4-, C6-, C8-; d=2,3) + C3+ * F2",
-      "theorem": "Thm 5.1(a)",
+      "theorem": "Thm 5.1(1)",
       "snf": [
         1,
         1,
@@ -867,7 +867,7 @@
   ],
   "ast_audit": {
     "file": "verify_signed_graph_snf_v2.py",
-    "ast_nodes": 10917,
+    "ast_nodes": 11368,
     "float_literals": 0,
     "float_calls": 0,
     "true_divs": 0,
